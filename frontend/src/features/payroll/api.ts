@@ -31,6 +31,11 @@ export async function updateSalaryStructure(
   return response.data;
 }
 
+export async function fetchMyPayslip(month: string): Promise<PayslipResponse> {
+  const response = await api.get<PayslipResponse>('/payroll/my-payslip', { params: { month } });
+  return response.data;
+}
+
 export async function fetchPayslip(employeeId: number, month: string): Promise<PayslipResponse> {
   const response = await api.get<PayslipResponse>(`/payroll/payslip/${employeeId}`, { params: { month } });
   return response.data;

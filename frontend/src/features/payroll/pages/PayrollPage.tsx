@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import { usePayrollSummary, usePayslip, useSalaryStructure, useUpdateSalaryStructure } from '../hooks/usePayroll';
+import { usePayrollSummary, usePayslip, useMyPayslip, useSalaryStructure, useUpdateSalaryStructure } from '../hooks/usePayroll';
 import { Can } from '@features/auth/components/Can';
+import { useAuth } from '@features/auth/hooks/useAuth';
 import { Button } from '@shared/components/Button';
 import { Modal } from '@shared/components/Modal';
 import { LoadingSpinner } from '@shared/components/LoadingSpinner';
@@ -9,13 +10,54 @@ import type { Payslip } from '../types';
 
 const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
 
+function PayslipDetails({ payslip }: { payslip: Payslip }) {
+  return (
+    <div className="employee-details">
+      <dl>
+        <dt>Employee</dt>
+        <dd>{payslip.employeeName} ({payslip.designation})</dd>
+        <dt>Department</dt>
+        <dd>{payslip.departmentName}</dd>
+        <dt>Paid days</dt>
+        <dd>{payslip.paidDays} / {payslip.workingDays}</dd>
+        <dt>Basic</dt>
+        <dd>{inr(payslip.earnings.basic)}</dd>
+        <dt>HRA</dt>
+        <dd>{inr(payslip.earnings.hra)}</dd>
+        <dt>Conveyance</dt>
+        <dd>{inr(payslip.earnings.conveyance)}</dd>
+        <dt>Special allowance</dt>
+        <dd>{inr(payslip.earnings.specialAllowance)}</dd>
+        <dt>Gross pay</dt>
+        <dd><strong>{inr(payslip.earnings.gross)}</strong></dd>
+        <dt>PF</dt>
+        <dd>− {inr(payslip.deductions.pf)}</dd>
+        <dt>ESI</dt>
+        <dd>− {inr(payslip.deductions.esi)}</dd>
+        <dt>Professional tax</dt>
+        <dd>− {inr(payslip.deductions.pt)}</dd>
+        <dt>TDS</dt>
+        <dd>− {inr(payslip.deductions.tds)}</dd>
+        <dt>Net pay</dt>
+        <dd><strong>{inr(payslip.netPay)}</strong></dd>
+      </dl>
+    </div>
+  );
+}
+
 export function PayrollPage() {
   // November 2026 is the seeded demo month with attendance records.
   const [month, setMonth] = useState('2026-11');
   const [selectedEmployeeId, setSelectedEmployeeId] = useState<number | null>(null);
 
-  const { data, isLoading, isFetching, error, refetch } = usePayrollSummary(month);
+  const { user } = useAuth();
+  const permissions = user?.permissions ?? [];
+  const canViewAll = permissions.includes('payroll:view') || permissions.includes('payroll:*') || permissions.includes('*');
+  const ownMode = !canViewAll && permissions.includes('payroll:view:own');
+
+  const { data, isLoading, isFetching, error, refetch } = usePayrollSummary(month, canViewAll);
   const { data: payslipData, isLoading: payslipLoading } = usePayslip(selectedEmployeeId, month);
+  const { data: myPayslipData, isLoading: myLoading, error: myError, refetch: refetchMy } = useMyPayslip(month, ownMode);
 
   const [editingEmployeeId, setEditingEmployeeId] = useState<number | null>(null);
   const [salaryForm, setSalaryForm] = useState({ basic: '', hra: '', conveyance: '', specialAllowance: '' });
@@ -36,8 +78,9 @@ export function PayrollPage() {
 
   const rows = data?.data ?? [];
   const payslip: Payslip | null = payslipData?.data ?? null;
+  const myPayslip: Payslip | null = myPayslipData?.data ?? null;
 
-  if (isLoading) {
+  if (canViewAll && isLoading) {
     return (
       <div className="page">
         <header className="page-header">
@@ -52,7 +95,7 @@ export function PayrollPage() {
     );
   }
 
-  if (error && !data) {
+  if (canViewAll && error && !data) {
     return (
       <div className="page">
         <header className="page-header">
@@ -73,8 +116,9 @@ export function PayrollPage() {
       <header className="page-header">
         <h1>Payroll</h1>
         <p className="page-subtitle">
-          Gross salary is prorated by paid days. PF 12% (capped), ESI if gross ≤ ₹21,000,
-          PT ₹200, TDS by annual slab — simplified for practice.
+          {ownMode
+            ? 'Your payslip for the selected month.'
+            : 'Gross salary is prorated by paid days. PF 12% (capped), ESI if gross ≤ ₹21,000, PT ₹200, TDS by annual slab — simplified for practice.'}
         </p>
       </header>
 
@@ -88,13 +132,54 @@ export function PayrollPage() {
           value={month}
           onChange={e => setMonth(e.target.value || month)}
         />
-        <Button size="sm" variant="secondary" onClick={() => void refetch()}>
+        <Button
+          size="sm"
+          variant="secondary"
+          onClick={() => {
+            if (canViewAll) void refetch();
+            else void refetchMy();
+          }}
+        >
           Refresh
         </Button>
         {isFetching && <LoadingSpinner size="sm" />}
       </div>
 
-      {rows.length === 0 ? (
+      {ownMode ? (
+        <div className="table-container">
+          <div className="payroll-own-card">
+            {myLoading ? (
+              <div className="table-loading">
+                <LoadingSpinner size="lg" />
+                <p>Loading your payslip…</p>
+              </div>
+            ) : myError ? (
+              <div className="error-state" role="alert">
+                <h2>Failed to load your payslip</h2>
+                <p>{getApiErrorMessage(myError, 'Unknown error')}</p>
+                <Button onClick={() => void refetchMy()}>Retry</Button>
+              </div>
+            ) : myPayslip ? (
+              <>
+                <h2 style={{ marginBottom: 'var(--space-4)' }}>Your payslip — {myPayslip.month}</h2>
+                <PayslipDetails payslip={myPayslip} />
+                <div className="form-actions">
+                  <Button type="button" variant="secondary" onClick={() => window.print()}>
+                    Print payslip
+                  </Button>
+                </div>
+              </>
+            ) : (
+              <p>No payslip for this month.</p>
+            )}
+          </div>
+        </div>
+      ) : !canViewAll ? (
+        <div className="error-state" role="alert">
+          <h2>No payroll access</h2>
+          <p>You don't have permission to view payroll.</p>
+        </div>
+      ) : rows.length === 0 ? (
         <div className="table-empty">
           <p>No salary structures found. Add one in backend/data/salary_structures.json.</p>
         </div>
@@ -160,35 +245,8 @@ export function PayrollPage() {
             <p>Loading payslip…</p>
           </div>
         ) : payslip ? (
-          <div className="employee-details">
-            <dl>
-              <dt>Employee</dt>
-              <dd>{payslip.employeeName} ({payslip.designation})</dd>
-              <dt>Department</dt>
-              <dd>{payslip.departmentName}</dd>
-              <dt>Paid days</dt>
-              <dd>{payslip.paidDays} / {payslip.workingDays}</dd>
-              <dt>Basic</dt>
-              <dd>{inr(payslip.earnings.basic)}</dd>
-              <dt>HRA</dt>
-              <dd>{inr(payslip.earnings.hra)}</dd>
-              <dt>Conveyance</dt>
-              <dd>{inr(payslip.earnings.conveyance)}</dd>
-              <dt>Special allowance</dt>
-              <dd>{inr(payslip.earnings.specialAllowance)}</dd>
-              <dt>Gross pay</dt>
-              <dd><strong>{inr(payslip.earnings.gross)}</strong></dd>
-              <dt>PF</dt>
-              <dd>− {inr(payslip.deductions.pf)}</dd>
-              <dt>ESI</dt>
-              <dd>− {inr(payslip.deductions.esi)}</dd>
-              <dt>Professional tax</dt>
-              <dd>− {inr(payslip.deductions.pt)}</dd>
-              <dt>TDS</dt>
-              <dd>− {inr(payslip.deductions.tds)}</dd>
-              <dt>Net pay</dt>
-              <dd><strong>{inr(payslip.netPay)}</strong></dd>
-            </dl>
+          <div>
+            <PayslipDetails payslip={payslip} />
             <div className="form-actions">
               <Button type="button" variant="secondary" onClick={() => window.print()}>
                 Print payslip

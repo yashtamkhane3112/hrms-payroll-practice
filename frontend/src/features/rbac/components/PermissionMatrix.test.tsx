@@ -31,6 +31,7 @@ const ALL_KEYS = [
   'leave:view:own',
   'payroll:process',
   'payroll:view',
+  'payroll:view:own',
   'profile:edit',
   'report:export',
   'settings:view',
@@ -45,6 +46,7 @@ const GRANTS: Record<string, number[]> = {
   'employee:view:own': [2],
   'leave:apply': [1, 2],
   'payroll:view': [1],
+  'payroll:view:own': [2],
 };
 
 const roles: RbacRole[] = [
@@ -294,11 +296,11 @@ describe('PermissionMatrix', () => {
   it('select-all applies only to visible permissions, and hidden grants still save', async () => {
     const { onSave, container } = renderMatrix();
 
-    // "view:own" matches attendance/employee/leave own-scoped columns.
+    // "view:own" matches attendance/employee/leave/payroll own-scoped columns.
     fireEvent.change(screen.getByLabelText('Search permissions'), {
       target: { value: 'view:own' },
     });
-    expect(container.querySelectorAll('tbody td input[type="checkbox"]')).toHaveLength(3);
+    expect(container.querySelectorAll('tbody td input[type="checkbox"]')).toHaveLength(4);
 
     fireEvent.click(screen.getByLabelText('Select all Attendance permissions'));
     expect(screen.getByLabelText('Revoke attendance:view:own from admin')).toBeChecked();

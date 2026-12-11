@@ -1,13 +1,23 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { payrollKeys, fetchPayrollSummary, fetchPayslip, fetchSalaryStructure, updateSalaryStructure } from '../api';
+import { payrollKeys, fetchPayrollSummary, fetchPayslip, fetchMyPayslip, fetchSalaryStructure, updateSalaryStructure } from '../api';
 import { getApiErrorMessage } from '@shared/utils/apiError';
 import type { UpdateSalaryStructurePayload } from '../types';
 import toast from 'react-hot-toast';
 
-export function usePayrollSummary(month: string) {
+export function usePayrollSummary(month: string, enabled = true) {
   return useQuery({
     queryKey: payrollKeys.summary(month),
     queryFn: () => fetchPayrollSummary(month),
+    enabled,
+    staleTime: 1000 * 60,
+  });
+}
+
+export function useMyPayslip(month: string, enabled = true) {
+  return useQuery({
+    queryKey: [...payrollKeys.all, 'my-payslip', month] as const,
+    queryFn: () => fetchMyPayslip(month),
+    enabled,
     staleTime: 1000 * 60,
   });
 }
