@@ -2417,3 +2417,109 @@ button:focus-visible {
     display: none;
   }
 }
+
+/* Cat loading animation + extra motion polish */
+.loading-cat-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.loading-cat {
+  width: 56px;
+  height: auto;
+  animation: hrms-cat-bob 1.2s ease-in-out infinite;
+}
+
+.loading-cat-lg .loading-cat {
+  width: 76px;
+}
+
+@keyframes hrms-cat-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.loading-cat-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hrms-cat-blink 3s ease-in-out infinite;
+}
+
+@keyframes hrms-cat-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+.loading-cat-tail {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: hrms-cat-wag 1.6s ease-in-out infinite;
+}
+
+@keyframes hrms-cat-wag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-14deg); }
+}
+
+.loading-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.loading-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  animation: hrms-cat-dot 1s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(2) { animation-delay: 0.15s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes hrms-cat-dot {
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+
+@keyframes hrms-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.landing-preview {
+  animation: hrms-fade-slide 0.5s ease-out both, hrms-float 6s ease-in-out 0.8s infinite;
+}
+
+.landing-card {
+  animation: hrms-fade-slide 0.5s ease-out both;
+}
+
+.landing-card:nth-child(2) { animation-delay: 0.08s; }
+.landing-card:nth-child(3) { animation-delay: 0.16s; }
+.landing-card:nth-child(4) { animation-delay: 0.24s; }
+
+.nav-icon svg {
+  transition: transform 0.15s ease;
+}
+
+.nav-link:hover .nav-icon svg {
+  transform: scale(1.15);
+}
+
+.dark {
+  --color-text-light: #7d8aa0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-cat,
+  .loading-cat-eyes,
+  .loading-cat-tail,
+  .loading-dots span,
+  .landing-preview,
+  .landing-card {
+    animation: none;
+  }
+}
