@@ -204,11 +204,11 @@ export function PayrollPage() {
                 <th scope="col">Department</th>
                 <th scope="col">Paid days</th>
                 <th scope="col">Gross</th>
+                <th scope="col">Net pay</th>
                 <th scope="col">PF</th>
                 <th scope="col">ESI</th>
                 <th scope="col">PT</th>
                 <th scope="col">TDS</th>
-                <th scope="col">Net pay</th>
                 <th scope="col" className="payroll-actions-col"><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
@@ -222,11 +222,11 @@ export function PayrollPage() {
                   <td>{row.departmentName}</td>
                   <td>{row.paidDays} / {row.workingDays}</td>
                   <td>{inr(row.earnings.gross)}</td>
+                  <td><strong>{inr(row.netPay)}</strong></td>
                   <td>{inr(row.deductions.pf)}</td>
                   <td>{inr(row.deductions.esi)}</td>
                   <td>{inr(row.deductions.pt)}</td>
                   <td>{inr(row.deductions.tds)}</td>
-                  <td><strong>{inr(row.netPay)}</strong></td>
                   <td className="payroll-actions-col">
                     <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
                       <Button size="sm" variant="secondary" onClick={() => setSelectedEmployeeId(row.employeeId)}>
@@ -246,11 +246,11 @@ export function PayrollPage() {
               <tr className="payroll-totals-row">
                 <td colSpan={3}>Totals</td>
                 <td>{inr(totals.gross)}</td>
+                <td><strong>{inr(totals.net)}</strong></td>
                 <td>{inr(totals.pf)}</td>
                 <td>{inr(totals.esi)}</td>
                 <td>{inr(totals.pt)}</td>
                 <td>{inr(totals.tds)}</td>
-                <td><strong>{inr(totals.net)}</strong></td>
                 <td className="payroll-actions-col" aria-hidden="true"></td>
               </tr>
             </tfoot>

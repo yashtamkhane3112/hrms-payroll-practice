@@ -2247,8 +2247,8 @@ button:focus-visible {
 
 .payroll-table td,
 .payroll-table th {
-  padding-left: var(--space-3);
-  padding-right: var(--space-3);
+  padding-left: var(--space-2);
+  padding-right: var(--space-2);
 }
 
 /* Keep payroll actions visible without horizontal scrolling the table. */
@@ -2370,7 +2370,7 @@ button:focus-visible {
 }
 
 .payroll-table td:first-child {
-  min-width: 140px;
+  min-width: 120px;
 }
 
 @media (prefers-reduced-motion: reduce) {
