@@ -2662,3 +2662,9 @@ button:focus-visible {
     transition: none;
   }
 }
+
+/* Table row hover must stay dark in dark mode (was #f8fafc white from the
+   light hover rule, hiding the light row text — e.g. Sales row). */
+.dark .employee-table tbody tr:hover {
+  background: #1e293b;
+}
