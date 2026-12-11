@@ -33,7 +33,11 @@ router.get('/stats', requirePermission('dashboard:view'), async (req, res) => {
       onLeave,
       departments: departments.length,
       presentToday,
-      recent: recent.map(e => ({ id: e.id, name: e.name, department: e.department }))
+      recent: recent.map(e => ({
+        id: e.id,
+        name: e.name,
+        department: departments.find(d => d.id === e.departmentId)?.name ?? ''
+      }))
     }
   });
 });
