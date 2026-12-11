@@ -2106,3 +2106,111 @@ button:focus-visible {
     transform: none;
   }
 }
+
+/* Brand logo images (header + landing nav) */
+.brand-logo-img {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  vertical-align: middle;
+  margin-right: var(--space-2);
+}
+
+.landing-logo-img {
+  object-fit: cover;
+}
+
+.header-left .logo {
+  display: flex;
+  align-items: center;
+}
+
+.nav-icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+/* Dark mode: ThemeContext toggles the .dark class on <html>.
+   Token overrides do most of the work; the rules after cover components
+   with hardcoded light backgrounds/text colors. */
+:root.dark {
+  --color-primary: #818cf8;
+  --color-primary-light: #312e81;
+  --color-primary-dark: #c7d2fe;
+  --color-secondary: #94a3b8;
+  --color-success: #34d399;
+  --color-success-light: #064e3b;
+  --color-warning: #fbbf24;
+  --color-warning-light: #451a03;
+  --color-error: #f87171;
+  --color-error-light: #450a0a;
+  --color-info: #60a5fa;
+  --color-info-light: #172554;
+  --color-bg: #0b1220;
+  --color-surface: #151f32;
+  --color-border: #263449;
+  --color-text: #e2e8f0;
+  --color-text-muted: #94a3b8;
+  --color-text-light: #64748b;
+}
+
+.dark .employee-table thead {
+  background: #1e293b;
+}
+
+.dark .badge-secondary {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+.dark .status-active,
+.dark .status-present {
+  color: #6ee7b7;
+}
+
+.dark .status-pending,
+.dark .status-late {
+  color: #fcd34d;
+}
+
+.dark .status-approved {
+  color: #93c5fd;
+}
+
+.dark .status-rejected,
+.dark .status-absent {
+  color: #fca5a5;
+}
+
+.dark .status-inactive {
+  color: #cbd5e1;
+}
+
+.dark .form-input:disabled,
+.dark .form-select:disabled {
+  background: #1e293b;
+}
+
+.dark .rbac-matrix thead .rbac-matrix-sticky {
+  background: #1e293b;
+}
+
+.dark .rbac-matrix-empty-cell {
+  background: #0f172a;
+}
+
+.dark .rbac-perm-key code {
+  background: #1e293b;
+  color: var(--color-text);
+}
+
+.dark .public-layout {
+  background: var(--color-bg);
+}

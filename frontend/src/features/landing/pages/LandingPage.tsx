@@ -80,7 +80,7 @@ export function LandingPage() {
       <header className="landing-nav">
         <div className="landing-container landing-nav-inner">
           <span className="landing-brand">
-            <span className="landing-logo" aria-hidden="true">H</span>
+            <img src="/logo.svg" alt="" className="landing-logo landing-logo-img" />
             HRMS Practice
           </span>
           <nav className="landing-links" aria-label="Landing page">
