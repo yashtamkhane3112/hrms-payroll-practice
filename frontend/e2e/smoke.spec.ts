@@ -24,3 +24,11 @@ test('landing -> login -> payroll smoke', async ({ page }) => {
   mkdirSync('e2e/screenshots', { recursive: true });
   await page.screenshot({ path: 'e2e/screenshots/payroll.png', fullPage: true });
 });
+
+test('landing theme toggle switches to dark mode', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+  await expect(page.locator('html')).toHaveClass(/dark/);
+  mkdirSync('e2e/screenshots', { recursive: true });
+  await page.screenshot({ path: 'e2e/screenshots/landing-dark.png', fullPage: true });
+});
