@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="frontend/public/logo.svg" width="72" alt="HRMS logo">
+</p>
+
 # HRMS Practice Project
 
 A small HRMS app I built while learning React and TypeScript. Login with
