@@ -2523,3 +2523,142 @@ button:focus-visible {
     animation: none;
   }
 }
+
+/* Dark-mode fixes from screenshot review: status badges, alerts, hover
+   states that were hardcoded light (invisible in dark). */
+.dark .status-inactive {
+  background: #334155;
+  color: #cbd5e1;
+}
+
+.dark .status-late {
+  background: #451a03;
+  color: #fdba74;
+}
+
+.dark .status-half-day {
+  background: #2e1065;
+  color: #c4b5fd;
+}
+
+.dark .btn-disabled {
+  background: #1e293b;
+  color: #94a3b8;
+}
+
+.dark .modal-close:hover {
+  background: #1e293b;
+}
+
+.dark .card-outlined {
+  border-color: var(--color-border);
+}
+
+.dark .error-state {
+  border-color: #7f1d1d;
+  color: #fca5a5;
+}
+
+.dark .error-state h2 {
+  color: #fca5a5;
+}
+
+.dark .login-error {
+  color: #fca5a5;
+}
+
+.dark .btn-remove-skill {
+  border-color: #7f1d1d;
+  color: #fca5a5;
+}
+
+.dark .btn-remove-skill:hover {
+  background: #450a0a;
+}
+
+.dark .rbac-role-checkbox:hover {
+  background: #1e293b;
+}
+
+/* Landing scroll reveal + salary calculator */
+.landing-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.landing-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.landing-calc {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+.landing-calc-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.landing-calc-field label {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.landing-calc-field output {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.landing-calc-range {
+  width: 100%;
+  accent-color: var(--color-primary);
+}
+
+.landing-calc-results {
+  align-self: start;
+}
+
+.landing-calc-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+}
+
+.landing-calc-row:first-child {
+  border-top: none;
+}
+
+.landing-calc-net-row {
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.landing-calc-net {
+  color: var(--color-primary);
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+
+@media (max-width: 860px) {
+  .landing-calc {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
