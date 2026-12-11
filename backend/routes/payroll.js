@@ -2,8 +2,8 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { authMiddleware } from '../middleware/auth.js';
 import { requirePermission } from '../middleware/rbac.js';
-import { validateQuery } from '../middleware/validation.js';
-import { readData } from '../utils/dataStore.js';
+import { validate, validateQuery } from '../middleware/validation.js';
+import { readData, writeData, getNextId } from '../utils/dataStore.js';
 import { artificialDelay, maybeChaos } from '../utils/delay.js';
 import { computePayslip } from '../utils/payroll.js';
 
@@ -18,6 +18,13 @@ router.use(async (req, res, next) => {
 
 const monthQuerySchema = z.object({
   month: z.string().regex(/^\d{4}-\d{2}$/, 'month must be YYYY-MM').default('2026-11')
+});
+
+const salaryStructureSchema = z.object({
+  basic: z.number().min(0),
+  hra: z.number().min(0),
+  conveyance: z.number().min(0),
+  specialAllowance: z.number().min(0)
 });
 
 async function loadPayrollInputs(month) {
@@ -85,6 +92,59 @@ router.get('/payslip/:employeeId', validateQuery(monthQuerySchema), requirePermi
   });
 
   res.json({ success: true, data: { ...payslip, departmentName: deptName(employee.departmentId) } });
+});
+
+// Salary structure for one employee (used to prefill the edit form).
+router.get('/structures/:employeeId', requirePermission('payroll:view'), async (req, res) => {
+  const employeeId = Number(req.params.employeeId);
+  const [employees, structures] = await Promise.all([readData('employees'), readData('salary_structures')]);
+  if (!employees.some(e => e.id === employeeId)) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: 'Employee not found' },
+      statusCode: 404
+    });
+  }
+  const structure = structures.find(s => s.employeeId === employeeId);
+  if (!structure) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NO_SALARY_STRUCTURE', message: 'No salary structure set for this employee' },
+      statusCode: 404
+    });
+  }
+  res.json({ success: true, data: structure });
+});
+
+// Create or update a salary structure. payroll:process only (admin in seed).
+router.put('/structures/:employeeId', validate(salaryStructureSchema), requirePermission('payroll:process'), async (req, res) => {
+  const employeeId = Number(req.params.employeeId);
+  const [employees, structures] = await Promise.all([readData('employees'), readData('salary_structures')]);
+  if (!employees.some(e => e.id === employeeId)) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: 'Employee not found' },
+      statusCode: 404
+    });
+  }
+  const body = {
+    basic: req.body.basic,
+    hra: req.body.hra,
+    conveyance: req.body.conveyance,
+    specialAllowance: req.body.specialAllowance
+  };
+  const existingIdx = structures.findIndex(s => s.employeeId === employeeId);
+  let saved;
+  if (existingIdx >= 0) {
+    saved = { ...structures[existingIdx], ...body };
+    structures[existingIdx] = saved;
+  } else {
+    saved = { id: getNextId(structures), employeeId, ...body };
+    structures.push(saved);
+  }
+  await writeData('salary_structures', structures);
+  console.log(`[audit] salary structure updated for employee #${employeeId} by user #${req.user.sub}`);
+  res.json({ success: true, data: saved });
 });
 
 export default router;
