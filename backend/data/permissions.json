@@ -91,21 +91,31 @@
   },
   {
     "id": 19,
+    "key": "payroll:process",
+    "description": "payroll:process"
+  },
+  {
+    "id": 20,
+    "key": "payroll:view",
+    "description": "payroll:view"
+  },
+  {
+    "id": 21,
     "key": "profile:edit",
     "description": "profile:edit"
   },
   {
-    "id": 20,
+    "id": 22,
     "key": "report:export",
     "description": "report:export"
   },
   {
-    "id": 21,
+    "id": 23,
     "key": "settings:view",
     "description": "settings:view"
   },
   {
-    "id": 22,
+    "id": 24,
     "key": "user:manage",
     "description": "user:manage"
   }
