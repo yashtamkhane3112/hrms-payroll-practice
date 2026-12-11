@@ -13,6 +13,7 @@ import attendanceRoutes from './routes/attendance.js';
 import leaveRoutes from './routes/leaves.js';
 import dashboardRoutes from './routes/dashboard.js';
 import rbacRoutes from './routes/rbac.js';
+import payrollRoutes from './routes/payroll.js';
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -60,6 +61,7 @@ app.use('/api/attendance', attendanceRoutes);
 app.use('/api/leaves', leaveRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/rbac', rbacRoutes);
+app.use('/api/payroll', payrollRoutes);
 
 app.post('/api/admin/reset', async (req, res) => {
   if (process.env.NODE_ENV === 'production') {
