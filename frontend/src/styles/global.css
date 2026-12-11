@@ -260,6 +260,9 @@ svg {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
+  padding: 0.5rem 1rem;
+  font-size: var(--text-sm);
+  line-height: 1.35;
   font-weight: 500;
   border: 1px solid transparent;
   border-radius: var(--radius-lg);
@@ -2213,4 +2216,65 @@ button:focus-visible {
 
 .dark .public-layout {
   background: var(--color-bg);
+}
+
+/* UI polish pass from screenshot review */
+:root {
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+.dark .btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.dark .btn-secondary:hover:not(:disabled) {
+  background: #1e293b;
+}
+
+.dark .btn-danger {
+  color: #fca5a5;
+}
+
+.dark .rbac-role-checkbox:hover {
+  background: #1e293b;
+}
+
+.payroll-table td,
+.payroll-table th {
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
+}
+
+/* Keep payroll actions visible without horizontal scrolling the table. */
+.payroll-actions-col {
+  position: sticky;
+  right: 0;
+  background: var(--color-surface);
+  box-shadow: -8px 0 12px -10px rgb(15 23 42 / 0.35);
+  white-space: nowrap;
+}
+
+.payroll-table thead .payroll-actions-col {
+  background: #f8fafc;
+}
+
+.dark .payroll-table thead .payroll-actions-col {
+  background: #1e293b;
+}
+
+.stat-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.table-container {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-secondary) transparent;
 }
