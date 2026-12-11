@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom';
+import { createBrowserRouter, Outlet } from 'react-router-dom';
 /* eslint-disable react-refresh/only-export-components -- router module intentionally builds lazy route components and exports the router instance */
 import { lazy, Suspense } from 'react';
 import { Layout } from '@shared/components/Layout/Layout';
@@ -19,6 +19,7 @@ const AttendancePage = lazy(() => import('../features/attendance/pages/Attendanc
 const LeavesPage = lazy(() => import('../features/leaves/pages/LeavesPage').then(m => ({ default: m.LeavesPage })));
 const RbacPage = lazy(() => import('../features/rbac/pages/RbacPage').then(m => ({ default: m.RbacPage })));
 const PayrollPage = lazy(() => import('../features/payroll/pages/PayrollPage').then(m => ({ default: m.PayrollPage })));
+const LandingPage = lazy(() => import('../features/landing/pages/LandingPage').then(m => ({ default: m.LandingPage })));
 // PracticeLab is a .jsx file; the ambient declaration in src/types/jsx.d.ts
 // supplies its module type.
 const PracticeLabPage = lazy(() => import('../practice-lab/PracticeLab.jsx'));
@@ -73,7 +74,7 @@ export const router = createBrowserRouter([
   // Redirect root to dashboard
   {
     path: '/',
-    element: <Navigate to="/app/dashboard" replace />,
+    element: <LandingPage />,
   },
   // Public route (no auth required)
   {
