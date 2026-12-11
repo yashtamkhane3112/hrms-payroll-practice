@@ -1,0 +1,10 @@
+[
+  { "id": 1, "employeeId": 1, "basic": 45000, "hra": 18000, "conveyance": 3000, "specialAllowance": 10000 },
+  { "id": 2, "employeeId": 2, "basic": 30000, "hra": 12000, "conveyance": 2000, "specialAllowance": 6000 },
+  { "id": 3, "employeeId": 3, "basic": 50000, "hra": 20000, "conveyance": 3000, "specialAllowance": 12000 },
+  { "id": 4, "employeeId": 4, "basic": 35000, "hra": 14000, "conveyance": 2000, "specialAllowance": 5000 },
+  { "id": 5, "employeeId": 5, "basic": 40000, "hra": 16000, "conveyance": 2500, "specialAllowance": 8000 },
+  { "id": 6, "employeeId": 6, "basic": 70000, "hra": 28000, "conveyance": 4000, "specialAllowance": 15000 },
+  { "id": 7, "employeeId": 7, "basic": 65000, "hra": 26000, "conveyance": 4000, "specialAllowance": 12000 },
+  { "id": 8, "employeeId": 8, "basic": 55000, "hra": 22000, "conveyance": 3000, "specialAllowance": 15000 }
+]
