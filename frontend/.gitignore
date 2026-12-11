@@ -5,6 +5,11 @@ node_modules
 dist
 dist-ssr
 
+# Playwright artifacts
+test-results/
+playwright-report/
+e2e/screenshots/
+
 # Local env / secrets
 *.local
 .env
