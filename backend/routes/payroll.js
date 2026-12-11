@@ -34,8 +34,8 @@ async function loadPayrollInputs(month) {
 }
 
 // Monthly payroll for every employee who has a salary structure.
-// Admin/manager only (dashboard:view), same gate as the dashboard stats.
-router.get('/summary', validateQuery(monthQuerySchema), requirePermission('dashboard:view'), async (req, res) => {
+// Gated by the payroll:view permission (admin + manager in the seed).
+router.get('/summary', validateQuery(monthQuerySchema), requirePermission('payroll:view'), async (req, res) => {
   const { month } = req.query;
   const { employees, deptName, structureByEmployee, monthAttendance } = await loadPayrollInputs(month);
 
@@ -55,7 +55,7 @@ router.get('/summary', validateQuery(monthQuerySchema), requirePermission('dashb
 });
 
 // Payslip detail for one employee.
-router.get('/payslip/:employeeId', validateQuery(monthQuerySchema), requirePermission('dashboard:view'), async (req, res) => {
+router.get('/payslip/:employeeId', validateQuery(monthQuerySchema), requirePermission('payroll:view'), async (req, res) => {
   const { month } = req.query;
   const employeeId = Number(req.params.employeeId);
   const { employees, deptName, structureByEmployee, monthAttendance } = await loadPayrollInputs(month);

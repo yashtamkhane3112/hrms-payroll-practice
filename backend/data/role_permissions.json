@@ -57,11 +57,19 @@
   },
   {
     "roleId": 1,
-    "permissionId": 22
+    "permissionId": 24
   },
   {
     "roleId": 1,
-    "permissionId": 21
+    "permissionId": 23
+  },
+  {
+    "roleId": 1,
+    "permissionId": 20
+  },
+  {
+    "roleId": 1,
+    "permissionId": 19
   },
   {
     "roleId": 2,
@@ -81,7 +89,7 @@
   },
   {
     "roleId": 2,
-    "permissionId": 19
+    "permissionId": 21
   },
   {
     "roleId": 3,
@@ -114,5 +122,9 @@
   {
     "roleId": 3,
     "permissionId": 4
+  },
+  {
+    "roleId": 3,
+    "permissionId": 20
   }
 ]

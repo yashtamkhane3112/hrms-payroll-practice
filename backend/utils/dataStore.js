@@ -76,6 +76,7 @@ const SEED = {
       'department:create', 'department:delete', 'department:edit', 'department:view',
       'employee:create', 'employee:delete', 'employee:edit', 'employee:view', 'employee:view:own',
       'leave:apply', 'leave:approve', 'leave:reject', 'leave:view', 'leave:view:own',
+      'payroll:process', 'payroll:view',
       'profile:edit', 'report:export', 'settings:view', 'user:manage'
     ],
     grants: {
@@ -84,7 +85,7 @@ const SEED = {
         'department:view', 'department:create', 'department:edit', 'department:delete',
         'leave:view', 'leave:approve', 'leave:reject',
         'attendance:view', 'attendance:edit',
-        'dashboard:view', 'user:manage', 'settings:view'
+        'dashboard:view', 'user:manage', 'settings:view', 'payroll:view', 'payroll:process'
       ],
       employee: [
         'employee:view:own', 'leave:view:own', 'leave:apply',
@@ -94,7 +95,7 @@ const SEED = {
         'employee:view', 'employee:edit',
         'department:view',
         'leave:view', 'leave:approve', 'leave:reject',
-        'attendance:view', 'dashboard:view'
+        'attendance:view', 'dashboard:view', 'payroll:view'
       ]
     }
   },
