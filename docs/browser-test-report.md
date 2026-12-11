@@ -31,6 +31,7 @@ Prompt used: [browser-test-prompt.md](./browser-test-prompt.md)
 4. **Payroll actions cut off at narrow widths** — sticky Actions column; Net Pay moved next to Gross so the key figure is always visible without scrolling.
 5. **Dashboard recent employees showed “—” for department** — backend now returns department names.
 6. Native controls (month picker, selects, scrollbars) now follow the theme via `color-scheme`.
+7. **Dark status badges for Late/Half-day and disabled buttons** still used light backgrounds with light text (invisible in dark) — now dark-tinted with light text, matching the other status badges.
 
 ## Screenshots
 

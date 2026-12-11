@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ThemeToggle } from '@shared/components/ThemeToggle';
 
@@ -76,6 +77,56 @@ const DEMO_ACCOUNTS = [
 ];
 
 export function LandingPage() {
+  // Scroll reveal: sections fade/slide in when they enter the viewport.
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll('.landing-reveal'));
+    if (typeof IntersectionObserver === 'undefined') {
+      els.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    els.forEach(el => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  // Interactive salary calculator (same simplified rules as the Payroll page).
+  const [basic, setBasic] = useState(45000);
+  const [hra, setHra] = useState(18000);
+  const [conveyance, setConveyance] = useState(3000);
+  const [specialAllowance, setSpecialAllowance] = useState(10000);
+  const [paidDays, setPaidDays] = useState(21);
+  const workingDays = 21;
+
+  const ratio = paidDays / workingDays;
+  const round = Math.round;
+  const basicPaid = round(basic * ratio);
+  const hraPaid = round(hra * ratio);
+  const conveyancePaid = round(conveyance * ratio);
+  const specialPaid = round(specialAllowance * ratio);
+  const gross = basicPaid + hraPaid + conveyancePaid + specialPaid;
+  const pf = round(Math.min(basicPaid, 15000) * 0.12);
+  const esi = gross > 0 && gross <= 21000 ? round(gross * 0.0075) : 0;
+  const pt = gross >= 10000 ? 200 : 0;
+  const annual = gross * 12;
+  let annualTax = 0;
+  if (annual > 1200000) annualTax = 90000 + (annual - 1200000) * 0.2;
+  else if (annual > 900000) annualTax = 45000 + (annual - 900000) * 0.15;
+  else if (annual > 600000) annualTax = 15000 + (annual - 600000) * 0.1;
+  else if (annual > 300000) annualTax = (annual - 300000) * 0.05;
+  const tds = round(annualTax / 12);
+  const netPay = gross - pf - esi - pt - tds;
+  const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
+
   return (
     <div className="landing-page">
       <header className="landing-nav">
@@ -132,7 +183,7 @@ export function LandingPage() {
         </section>
 
         <section id="features" className="landing-section landing-section-alt">
-          <div className="landing-container">
+          <div className="landing-container landing-reveal">
             <h2>What’s inside</h2>
             <p className="landing-section-sub">Four modules, one login. Each role only sees what it’s allowed to.</p>
             <div className="landing-features">
@@ -148,7 +199,7 @@ export function LandingPage() {
         </section>
 
         <section id="how" className="landing-section">
-          <div className="landing-container">
+          <div className="landing-container landing-reveal">
             <h2>How it works</h2>
             <div className="landing-steps">
               <div className="landing-step">
@@ -170,8 +221,65 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section id="demo" className="landing-section landing-section-alt">
-          <div className="landing-container">
+        <section id="calculator" className="landing-section landing-section-alt">
+          <div className="landing-container landing-reveal">
+            <h2>Try the salary calculator</h2>
+            <p className="landing-section-sub">
+              Same simplified rules as the Payroll page: salary prorated by paid days,
+              PF 12% (capped), ESI up to ₹21,000 gross, PT ₹200, slab TDS.
+            </p>
+            <div className="landing-card landing-calc">
+              <div className="landing-calc-controls">
+                <div className="landing-calc-field">
+                  <label htmlFor="calc-basic">
+                    Basic salary <output>{inr(basic)}</output>
+                  </label>
+                  <input id="calc-basic" type="range" min="0" max="100000" step="500" className="landing-calc-range"
+                    value={basic} onChange={e => setBasic(Number(e.target.value))} />
+                </div>
+                <div className="landing-calc-field">
+                  <label htmlFor="calc-hra">
+                    HRA <output>{inr(hra)}</output>
+                  </label>
+                  <input id="calc-hra" type="range" min="0" max="50000" step="500" className="landing-calc-range"
+                    value={hra} onChange={e => setHra(Number(e.target.value))} />
+                </div>
+                <div className="landing-calc-field">
+                  <label htmlFor="calc-conveyance">
+                    Conveyance <output>{inr(conveyance)}</output>
+                  </label>
+                  <input id="calc-conveyance" type="range" min="0" max="10000" step="250" className="landing-calc-range"
+                    value={conveyance} onChange={e => setConveyance(Number(e.target.value))} />
+                </div>
+                <div className="landing-calc-field">
+                  <label htmlFor="calc-special">
+                    Special allowance <output>{inr(specialAllowance)}</output>
+                  </label>
+                  <input id="calc-special" type="range" min="0" max="50000" step="500" className="landing-calc-range"
+                    value={specialAllowance} onChange={e => setSpecialAllowance(Number(e.target.value))} />
+                </div>
+                <div className="landing-calc-field">
+                  <label htmlFor="calc-days">
+                    Paid days <output>{paidDays} / {workingDays}</output>
+                  </label>
+                  <input id="calc-days" type="range" min="0" max="21" step="0.5" className="landing-calc-range"
+                    value={paidDays} onChange={e => setPaidDays(Number(e.target.value))} />
+                </div>
+              </div>
+              <div className="landing-calc-results" aria-live="polite">
+                <div className="landing-calc-row"><span>Gross pay</span><strong>{inr(gross)}</strong></div>
+                <div className="landing-calc-row"><span>PF</span><span>− {inr(pf)}</span></div>
+                <div className="landing-calc-row"><span>ESI</span><span>− {inr(esi)}</span></div>
+                <div className="landing-calc-row"><span>Professional tax</span><span>− {inr(pt)}</span></div>
+                <div className="landing-calc-row"><span>TDS</span><span>− {inr(tds)}</span></div>
+                <div className="landing-calc-row landing-calc-net-row"><span>Net pay</span><span className="landing-calc-net">{inr(netPay)}</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="demo" className="landing-section">
+          <div className="landing-container landing-reveal">
             <h2>Demo accounts</h2>
             <p className="landing-section-sub">Seeded logins you can use straight away.</p>
             <div className="landing-accounts">
