@@ -1,0 +1,108 @@
+[
+  {
+    "id": 1,
+    "name": "Asha Rao",
+    "email": "asha@example.com",
+    "phone": "9990001111",
+    "departmentId": 1,
+    "designation": "Frontend Dev",
+    "joiningDate": "2023-01-15",
+    "status": "active",
+    "skills": [
+      "React",
+      "CSS"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Ravi Kumar",
+    "email": "ravi@example.com",
+    "phone": "9990002222",
+    "departmentId": 2,
+    "designation": "Sales Exec",
+    "joiningDate": "2022-06-01",
+    "status": "active",
+    "skills": [
+      "CRM"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Neha Shah",
+    "email": "neha@example.com",
+    "phone": "9990003333",
+    "departmentId": 1,
+    "designation": "Backend Dev",
+    "joiningDate": "2024-02-20",
+    "status": "inactive",
+    "skills": [
+      "Node",
+      "SQL"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Kabir Singh",
+    "email": "kabir@example.com",
+    "phone": "9990004444",
+    "departmentId": 3,
+    "designation": "Recruiter",
+    "joiningDate": "2023-11-11",
+    "status": "active",
+    "skills": [
+      "Hiring"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Zoya Khan",
+    "email": "zoya@example.com",
+    "phone": "9990005555",
+    "departmentId": 1,
+    "designation": "QA Engineer",
+    "joiningDate": "2025-03-05",
+    "status": "active",
+    "skills": [
+      "Testing"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Manish Verma",
+    "email": "manish@example.com",
+    "phone": "9990006666",
+    "departmentId": 2,
+    "designation": "Manager",
+    "joiningDate": "2021-09-09",
+    "status": "inactive",
+    "skills": [
+      "Leadership"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Priya Nair",
+    "email": "priya@example.com",
+    "phone": "9990007777",
+    "departmentId": 3,
+    "designation": "HR Manager",
+    "joiningDate": "2020-05-01",
+    "status": "active",
+    "skills": [
+      "Policy"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Dev Patel",
+    "email": "dev@example.com",
+    "phone": "9990008888",
+    "departmentId": 1,
+    "designation": "DevOps",
+    "joiningDate": "2024-08-18",
+    "status": "active",
+    "skills": [
+      "AWS"
+    ]
+  }
+]

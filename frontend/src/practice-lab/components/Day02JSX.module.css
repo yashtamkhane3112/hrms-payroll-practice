@@ -1,0 +1,5 @@
+/* CONCEPT: CSS Modules — class names are scoped to this file. */
+.highlight {
+  color: #6d28d9;
+  font-weight: 600;
+}

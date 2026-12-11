@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1,
+    "key": "attendance:edit",
+    "description": "attendance:edit"
+  },
+  {
+    "id": 2,
+    "key": "attendance:view",
+    "description": "attendance:view"
+  },
+  {
+    "id": 3,
+    "key": "attendance:view:own",
+    "description": "attendance:view:own"
+  },
+  {
+    "id": 4,
+    "key": "dashboard:view",
+    "description": "dashboard:view"
+  },
+  {
+    "id": 5,
+    "key": "department:create",
+    "description": "department:create"
+  },
+  {
+    "id": 6,
+    "key": "department:delete",
+    "description": "department:delete"
+  },
+  {
+    "id": 7,
+    "key": "department:edit",
+    "description": "department:edit"
+  },
+  {
+    "id": 8,
+    "key": "department:view",
+    "description": "department:view"
+  },
+  {
+    "id": 9,
+    "key": "employee:create",
+    "description": "employee:create"
+  },
+  {
+    "id": 10,
+    "key": "employee:delete",
+    "description": "employee:delete"
+  },
+  {
+    "id": 11,
+    "key": "employee:edit",
+    "description": "employee:edit"
+  },
+  {
+    "id": 12,
+    "key": "employee:view",
+    "description": "employee:view"
+  },
+  {
+    "id": 13,
+    "key": "employee:view:own",
+    "description": "employee:view:own"
+  },
+  {
+    "id": 14,
+    "key": "leave:apply",
+    "description": "leave:apply"
+  },
+  {
+    "id": 15,
+    "key": "leave:approve",
+    "description": "leave:approve"
+  },
+  {
+    "id": 16,
+    "key": "leave:reject",
+    "description": "leave:reject"
+  },
+  {
+    "id": 17,
+    "key": "leave:view",
+    "description": "leave:view"
+  },
+  {
+    "id": 18,
+    "key": "leave:view:own",
+    "description": "leave:view:own"
+  },
+  {
+    "id": 19,
+    "key": "profile:edit",
+    "description": "profile:edit"
+  },
+  {
+    "id": 20,
+    "key": "report:export",
+    "description": "report:export"
+  },
+  {
+    "id": 21,
+    "key": "settings:view",
+    "description": "settings:view"
+  },
+  {
+    "id": 22,
+    "key": "user:manage",
+    "description": "user:manage"
+  }
+]

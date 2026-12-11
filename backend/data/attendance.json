@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "employeeId": 1,
+    "date": "2026-11-30",
+    "status": "present",
+    "checkIn": "09:00",
+    "checkOut": "17:30"
+  },
+  {
+    "id": 2,
+    "employeeId": 2,
+    "date": "2026-11-30",
+    "status": "late",
+    "checkIn": "09:45",
+    "checkOut": "18:00"
+  },
+  {
+    "id": 3,
+    "employeeId": 3,
+    "date": "2026-11-30",
+    "status": "absent",
+    "checkIn": "",
+    "checkOut": ""
+  },
+  {
+    "id": 4,
+    "employeeId": 4,
+    "date": "2026-11-30",
+    "status": "half-day",
+    "checkIn": "09:00",
+    "checkOut": "13:00"
+  }
+]

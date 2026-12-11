@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "name": "admin",
+    "description": "Full administrative access to all HRMS resources"
+  },
+  {
+    "id": 2,
+    "name": "employee",
+    "description": "Self-service access: own profile, own leave, own attendance"
+  },
+  {
+    "id": 3,
+    "name": "manager",
+    "description": "Team-facing access: view employees, manage leave approvals, view attendance"
+  }
+]

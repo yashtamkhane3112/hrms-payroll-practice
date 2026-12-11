@@ -1,0 +1,14 @@
+[
+  {
+    "userId": 1,
+    "roleId": 1
+  },
+  {
+    "userId": 2,
+    "roleId": 3
+  },
+  {
+    "userId": 3,
+    "roleId": 2
+  }
+]

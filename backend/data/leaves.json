@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "employeeId": 2,
+    "type": "Casual",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-02",
+    "reason": "Personal",
+    "status": "pending"
+  },
+  {
+    "id": 2,
+    "employeeId": 5,
+    "type": "Sick",
+    "startDate": "2026-11-28",
+    "endDate": "2026-11-28",
+    "reason": "Fever",
+    "status": "approved"
+  },
+  {
+    "id": 3,
+    "employeeId": 6,
+    "type": "Earned",
+    "startDate": "2026-12-10",
+    "endDate": "2026-12-14",
+    "reason": "Travel",
+    "status": "rejected"
+  }
+]

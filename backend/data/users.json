@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "email": "admin@hrms.local",
+    "password": "admin123",
+    "name": "Admin User",
+    "employeeId": null
+  },
+  {
+    "id": 2,
+    "email": "manager@hrms.local",
+    "password": "manager123",
+    "name": "GORE SIR",
+    "employeeId": null
+  },
+  {
+    "id": 3,
+    "email": "employee@hrms.local",
+    "password": "employee123",
+    "name": "Employee User",
+    "employeeId": 1
+  }
+]

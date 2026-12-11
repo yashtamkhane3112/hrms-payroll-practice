@@ -1,0 +1,10 @@
+# Dependencies
+node_modules
+
+# Local env / secrets
+.env
+*.local
+
+# Logs / build output
+*.log
+dist
