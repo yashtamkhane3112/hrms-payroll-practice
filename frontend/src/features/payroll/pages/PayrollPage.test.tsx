@@ -29,6 +29,14 @@ vi.mock('../hooks/usePayroll', () => ({
     data: { data: payslip },
     isLoading: false,
   }),
+  useSalaryStructure: () => ({
+    data: { data: { id: 1, employeeId: 1, basic: 45000, hra: 18000, conveyance: 3000, specialAllowance: 10000 } },
+    isLoading: false,
+  }),
+  useUpdateSalaryStructure: () => ({
+    mutateAsync: vi.fn().mockResolvedValue(undefined),
+    isPending: false,
+  }),
 }));
 
 describe('PayrollPage', () => {

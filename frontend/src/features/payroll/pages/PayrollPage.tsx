@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { usePayrollSummary, usePayslip } from '../hooks/usePayroll';
+import { useState, useEffect } from 'react';
+import { usePayrollSummary, usePayslip, useSalaryStructure, useUpdateSalaryStructure } from '../hooks/usePayroll';
+import { Can } from '@features/auth/components/Can';
 import { Button } from '@shared/components/Button';
 import { Modal } from '@shared/components/Modal';
 import { LoadingSpinner } from '@shared/components/LoadingSpinner';
@@ -15,6 +16,23 @@ export function PayrollPage() {
 
   const { data, isLoading, isFetching, error, refetch } = usePayrollSummary(month);
   const { data: payslipData, isLoading: payslipLoading } = usePayslip(selectedEmployeeId, month);
+
+  const [editingEmployeeId, setEditingEmployeeId] = useState<number | null>(null);
+  const [salaryForm, setSalaryForm] = useState({ basic: '', hra: '', conveyance: '', specialAllowance: '' });
+  const updateSalary = useUpdateSalaryStructure();
+  const { data: structureData } = useSalaryStructure(editingEmployeeId);
+
+  useEffect(() => {
+    const s = structureData?.data;
+    if (s && editingEmployeeId != null) {
+      setSalaryForm({
+        basic: String(s.basic),
+        hra: String(s.hra),
+        conveyance: String(s.conveyance),
+        specialAllowance: String(s.specialAllowance),
+      });
+    }
+  }, [structureData, editingEmployeeId]);
 
   const rows = data?.data ?? [];
   const payslip: Payslip | null = payslipData?.data ?? null;
@@ -113,9 +131,16 @@ export function PayrollPage() {
                   <td>{inr(row.deductions.tds)}</td>
                   <td><strong>{inr(row.netPay)}</strong></td>
                   <td>
-                    <Button size="sm" variant="secondary" onClick={() => setSelectedEmployeeId(row.employeeId)}>
-                      View payslip
-                    </Button>
+                    <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
+                      <Button size="sm" variant="secondary" onClick={() => setSelectedEmployeeId(row.employeeId)}>
+                        View payslip
+                      </Button>
+                      <Can permission="payroll:process">
+                        <Button size="sm" variant="ghost" onClick={() => setEditingEmployeeId(row.employeeId)}>
+                          Edit salary
+                        </Button>
+                      </Can>
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -164,8 +189,72 @@ export function PayrollPage() {
               <dt>Net pay</dt>
               <dd><strong>{inr(payslip.netPay)}</strong></dd>
             </dl>
+            <div className="form-actions">
+              <Button type="button" variant="secondary" onClick={() => window.print()}>
+                Print payslip
+              </Button>
+            </div>
           </div>
         ) : null}
+      </Modal>
+
+      <Modal
+        open={editingEmployeeId != null}
+        title="Edit salary structure"
+        onClose={() => setEditingEmployeeId(null)}
+        size="sm"
+      >
+        <form
+          noValidate
+          className="employee-form"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            if (editingEmployeeId == null) return;
+            try {
+              await updateSalary.mutateAsync({
+                employeeId: editingEmployeeId,
+                data: {
+                  basic: Number(salaryForm.basic) || 0,
+                  hra: Number(salaryForm.hra) || 0,
+                  conveyance: Number(salaryForm.conveyance) || 0,
+                  specialAllowance: Number(salaryForm.specialAllowance) || 0,
+                },
+              });
+              setEditingEmployeeId(null);
+            } catch {
+              // Mutation onError already showed the API message; keep the form open.
+            }
+          }}
+        >
+          <div className="form-group">
+            <label htmlFor="salary-basic">Basic salary (₹/month)</label>
+            <input id="salary-basic" type="number" min="0" className="form-input" value={salaryForm.basic}
+              onChange={e => setSalaryForm({ ...salaryForm, basic: e.target.value })} disabled={updateSalary.isPending} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="salary-hra">HRA (₹/month)</label>
+            <input id="salary-hra" type="number" min="0" className="form-input" value={salaryForm.hra}
+              onChange={e => setSalaryForm({ ...salaryForm, hra: e.target.value })} disabled={updateSalary.isPending} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="salary-conveyance">Conveyance (₹/month)</label>
+            <input id="salary-conveyance" type="number" min="0" className="form-input" value={salaryForm.conveyance}
+              onChange={e => setSalaryForm({ ...salaryForm, conveyance: e.target.value })} disabled={updateSalary.isPending} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="salary-special">Special allowance (₹/month)</label>
+            <input id="salary-special" type="number" min="0" className="form-input" value={salaryForm.specialAllowance}
+              onChange={e => setSalaryForm({ ...salaryForm, specialAllowance: e.target.value })} disabled={updateSalary.isPending} />
+          </div>
+          <div className="form-actions">
+            <Button type="button" variant="ghost" onClick={() => setEditingEmployeeId(null)} disabled={updateSalary.isPending}>
+              Cancel
+            </Button>
+            <Button type="submit" loading={updateSalary.isPending} disabled={updateSalary.isPending}>
+              {updateSalary.isPending ? <LoadingSpinner size="sm" /> : 'Save salary'}
+            </Button>
+          </div>
+        </form>
       </Modal>
     </div>
   );
