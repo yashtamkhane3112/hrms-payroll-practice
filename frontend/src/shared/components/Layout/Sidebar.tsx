@@ -19,6 +19,7 @@ const NAV_ITEMS: NavItem[] = [
   { path: '/app/departments', label: 'Departments', icon: '🏢', permission: 'department:view' },
   { path: '/app/attendance', label: 'Attendance', icon: '📅', permission: 'attendance:view' },
   { path: '/app/leaves', label: 'Leaves', icon: '📝', permission: 'leave:view' },
+  { path: '/app/payroll', label: 'Payroll', icon: '💰', permission: 'payroll:view' },
   { path: '/app/rbac', label: 'Access Control', icon: '🔐', permission: 'user:manage' }
 ];
 

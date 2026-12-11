@@ -29,6 +29,8 @@ const ALL_KEYS = [
   'leave:reject',
   'leave:view',
   'leave:view:own',
+  'payroll:process',
+  'payroll:view',
   'profile:edit',
   'report:export',
   'settings:view',
@@ -42,6 +44,7 @@ const GRANTS: Record<string, number[]> = {
   'employee:view': [1],
   'employee:view:own': [2],
   'leave:apply': [1, 2],
+  'payroll:view': [1],
 };
 
 const roles: RbacRole[] = [
@@ -89,6 +92,7 @@ describe('PermissionMatrix', () => {
       'Department',
       'Employee',
       'Leave',
+      'Payroll',
       'Profile',
       'Report',
       'Settings',
@@ -105,6 +109,7 @@ describe('PermissionMatrix', () => {
       'Department',
       'Employee',
       'Leave',
+      'Payroll',
       'Profile',
       'Report',
       'Settings',
@@ -175,7 +180,7 @@ describe('PermissionMatrix', () => {
     expect(roleId).toBe(1);
     // Replace-set payload in column order: attendance:edit comes before
     // employee:view even though the fixture lists permissions reversed.
-    const expectedIds = ['attendance:edit', 'employee:view'].map(
+    const expectedIds = ['attendance:edit', 'employee:view', 'payroll:view'].map(
       key => permissions.find(p => p.key === key)!.id
     );
     expect(permissionIds).toEqual(expectedIds);
@@ -308,7 +313,7 @@ describe('PermissionMatrix', () => {
     await waitFor(() => {
       expect(onSave).toHaveBeenCalledTimes(1);
     });
-    const expectedIds = ['attendance:view:own', 'employee:view', 'leave:apply'].map(
+    const expectedIds = ['attendance:view:own', 'employee:view', 'leave:apply', 'payroll:view'].map(
       key => permissions.find(p => p.key === key)!.id
     );
     expect(onSave).toHaveBeenCalledWith(1, expectedIds);

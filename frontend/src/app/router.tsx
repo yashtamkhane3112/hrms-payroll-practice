@@ -18,6 +18,7 @@ const DepartmentsPage = lazy(() => import('../features/departments/pages/Departm
 const AttendancePage = lazy(() => import('../features/attendance/pages/AttendancePage').then(m => ({ default: m.AttendancePage })));
 const LeavesPage = lazy(() => import('../features/leaves/pages/LeavesPage').then(m => ({ default: m.LeavesPage })));
 const RbacPage = lazy(() => import('../features/rbac/pages/RbacPage').then(m => ({ default: m.RbacPage })));
+const PayrollPage = lazy(() => import('../features/payroll/pages/PayrollPage').then(m => ({ default: m.PayrollPage })));
 // PracticeLab is a .jsx file; the ambient declaration in src/types/jsx.d.ts
 // supplies its module type.
 const PracticeLabPage = lazy(() => import('../practice-lab/PracticeLab.jsx'));
@@ -91,6 +92,7 @@ export const router = createBrowserRouter([
       { path: 'app/departments', element: <DepartmentsPage /> },
       { path: 'app/attendance', element: <AttendancePage /> },
       { path: 'app/leaves', element: <LeavesPage /> },
+      { path: 'app/payroll', element: <PayrollPage /> },
       { path: 'app/rbac', element: <RbacPage /> },
     ],
   },
