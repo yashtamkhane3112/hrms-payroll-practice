@@ -1,14 +1,17 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { ThemeProvider } from '@context/ThemeContext';
 import { LandingPage } from './LandingPage';
 
 describe('LandingPage', () => {
   it('shows the headline, features, demo accounts, and login links', () => {
     render(
-      <MemoryRouter>
-        <LandingPage />
-      </MemoryRouter>
+      <ThemeProvider>
+        <MemoryRouter>
+          <LandingPage />
+        </MemoryRouter>
+      </ThemeProvider>
     );
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('payroll');

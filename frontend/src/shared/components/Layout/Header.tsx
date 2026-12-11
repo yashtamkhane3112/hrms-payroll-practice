@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useAuth } from '@features/auth/hooks/useAuth';
 import { ThemeToggle } from '../ThemeToggle';
 
@@ -8,8 +9,10 @@ export function Header() {
     <header className="header" role="banner">
       <div className="header-left">
         <h1 className="logo">
-          <img src="/logo.svg" alt="" className="brand-logo-img" />
-          HRMS
+          <Link to="/" className="brand-link" aria-label="HRMS Practice — go to landing page">
+            <img src="/logo.svg" alt="" className="brand-logo-img" />
+            HRMS
+          </Link>
         </h1>
       </div>
       <div className="header-right">

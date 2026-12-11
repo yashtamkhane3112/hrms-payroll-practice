@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ThemeToggle } from '@shared/components/ThemeToggle';
 
 function IconUsers() {
   return (
@@ -84,6 +85,7 @@ export function LandingPage() {
             HRMS Practice
           </span>
           <nav className="landing-links" aria-label="Landing page">
+            <ThemeToggle />
             <a href="#features">Features</a>
             <a href="#how">How it works</a>
             <a href="#demo">Demo accounts</a>

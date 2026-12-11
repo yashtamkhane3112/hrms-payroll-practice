@@ -80,6 +80,18 @@ export function PayrollPage() {
   const payslip: Payslip | null = payslipData?.data ?? null;
   const myPayslip: Payslip | null = myPayslipData?.data ?? null;
 
+  const totals = rows.reduce(
+    (acc, row) => ({
+      gross: acc.gross + row.earnings.gross,
+      pf: acc.pf + row.deductions.pf,
+      esi: acc.esi + row.deductions.esi,
+      pt: acc.pt + row.deductions.pt,
+      tds: acc.tds + row.deductions.tds,
+      net: acc.net + row.netPay,
+    }),
+    { gross: 0, pf: 0, esi: 0, pt: 0, tds: 0, net: 0 }
+  );
+
   if (canViewAll && isLoading) {
     return (
       <div className="page">
@@ -230,6 +242,18 @@ export function PayrollPage() {
                 </tr>
               ))}
             </tbody>
+            <tfoot>
+              <tr className="payroll-totals-row">
+                <td colSpan={3}>Totals</td>
+                <td>{inr(totals.gross)}</td>
+                <td>{inr(totals.pf)}</td>
+                <td>{inr(totals.esi)}</td>
+                <td>{inr(totals.pt)}</td>
+                <td>{inr(totals.tds)}</td>
+                <td><strong>{inr(totals.net)}</strong></td>
+                <td className="payroll-actions-col" aria-hidden="true"></td>
+              </tr>
+            </tfoot>
           </table>
         </div>
       )}

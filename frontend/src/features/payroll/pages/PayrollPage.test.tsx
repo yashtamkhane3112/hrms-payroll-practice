@@ -64,7 +64,8 @@ describe('PayrollPage', () => {
     render(<PayrollPage />);
 
     expect(screen.getByText('Asha Rao')).toBeInTheDocument();
-    expect(screen.getByText('₹70,100')).toBeInTheDocument();
+    // Net pay appears in both the row and the totals footer.
+    expect(screen.getAllByText('₹70,100').length).toBeGreaterThan(0);
 
     fireEvent.click(screen.getByRole('button', { name: 'View payslip' }));
 

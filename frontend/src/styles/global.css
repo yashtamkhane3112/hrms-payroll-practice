@@ -2278,3 +2278,142 @@ button:focus-visible {
   scrollbar-width: thin;
   scrollbar-color: var(--color-secondary) transparent;
 }
+
+/* Dark-mode contrast fixes + extra animation touches (screenshot review) */
+.dark .btn-primary {
+  color: #0b1220;
+}
+
+.dark .nav-link.active {
+  color: #0b1220;
+}
+
+.dark .user-avatar {
+  color: #0b1220;
+}
+
+.dark .status-late,
+.dark .status-half-day {
+  background: #451a03;
+  color: #fdba74;
+}
+
+.dark .login-page {
+  background: var(--color-bg);
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav-link {
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.nav-link:hover {
+  transform: translateX(2px);
+}
+
+.theme-toggle svg {
+  transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(-18deg);
+}
+
+.employee-table tbody tr {
+  animation: hrms-fade-slide 0.3s ease-out both;
+}
+
+.employee-table tbody tr:nth-child(2) { animation-delay: 0.03s; }
+.employee-table tbody tr:nth-child(3) { animation-delay: 0.06s; }
+.employee-table tbody tr:nth-child(4) { animation-delay: 0.09s; }
+.employee-table tbody tr:nth-child(5) { animation-delay: 0.12s; }
+.employee-table tbody tr:nth-child(6) { animation-delay: 0.15s; }
+.employee-table tbody tr:nth-child(7) { animation-delay: 0.18s; }
+.employee-table tbody tr:nth-child(8) { animation-delay: 0.21s; }
+
+.rbac-matrix input[type='checkbox'] {
+  transition: transform 0.12s ease;
+}
+
+.rbac-matrix input[type='checkbox']:hover {
+  transform: scale(1.15);
+}
+
+.landing-preview {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.landing-preview:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.payroll-totals-row td {
+  font-weight: 700;
+  border-top: 2px solid var(--color-border);
+  background: var(--color-primary-light);
+}
+
+.payroll-totals-row .payroll-actions-col {
+  background: var(--color-primary-light);
+}
+
+.payroll-table td:first-child {
+  min-width: 140px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .employee-table tbody tr {
+    animation: none;
+  }
+
+  .landing-preview {
+    transition: none;
+  }
+
+  .landing-preview:hover {
+    transform: none;
+  }
+}
+
+/* Print only the open payslip modal. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .modal-backdrop,
+  .modal,
+  .modal * {
+    visibility: visible;
+  }
+
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: #ffffff;
+  }
+
+  .modal {
+    position: absolute;
+    inset: 0;
+    box-shadow: none;
+    border: none;
+    animation: none;
+  }
+
+  .modal .btn {
+    display: none;
+  }
+}
