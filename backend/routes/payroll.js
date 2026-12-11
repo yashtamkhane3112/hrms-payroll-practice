@@ -94,6 +94,49 @@ router.get('/payslip/:employeeId', validateQuery(monthQuerySchema), requirePermi
   res.json({ success: true, data: { ...payslip, departmentName: deptName(employee.departmentId) } });
 });
 
+// Employee's own payslip. Requires payroll:view:own (or full payroll:view);
+// the employee record comes from the login account's employeeId link, never
+// from a query param, so an employee can only ever fetch their own payslip.
+router.get('/my-payslip', validateQuery(monthQuerySchema), async (req, res) => {
+  const perms = req.user.permissions || [];
+  const allowed = perms.includes('payroll:view:own') || perms.includes('payroll:view') ||
+    perms.includes('payroll:*') || perms.includes('*');
+  if (!allowed) {
+    return res.status(403).json({
+      success: false,
+      error: { code: 'FORBIDDEN', message: 'Permission required: payroll:view:own' },
+      statusCode: 403
+    });
+  }
+  const { month } = req.query;
+  const users = await readData('users');
+  const me = users.find(u => u.id === req.user.sub);
+  if (!me || me.employeeId == null) {
+    return res.status(403).json({
+      success: false,
+      error: { code: 'NO_OWNED_RECORD', message: 'Account is not linked to an employee record' },
+      statusCode: 403
+    });
+  }
+  const { employees, deptName, structureByEmployee, monthAttendance } = await loadPayrollInputs(month);
+  const employee = employees.find(e => e.id === me.employeeId);
+  const structure = structureByEmployee.get(me.employeeId);
+  if (!employee || !structure) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NO_SALARY_STRUCTURE', message: 'No salary structure set for your employee record' },
+      statusCode: 404
+    });
+  }
+  const payslip = computePayslip({
+    employee,
+    structure,
+    attendance: monthAttendance.filter(a => a.employeeId === me.employeeId),
+    month
+  });
+  res.json({ success: true, data: { ...payslip, departmentName: deptName(employee.departmentId) } });
+});
+
 // Salary structure for one employee (used to prefill the edit form).
 router.get('/structures/:employeeId', requirePermission('payroll:view'), async (req, res) => {
   const employeeId = Number(req.params.employeeId);
