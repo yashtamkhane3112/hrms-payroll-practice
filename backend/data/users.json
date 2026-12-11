@@ -2,21 +2,21 @@
   {
     "id": 1,
     "email": "admin@hrms.local",
-    "password": "admin123",
+    "passwordHash": "bfd23e614b2ae65a930ff89fa9018090:4e91bf350ec3f4d46effd943d7bd76f36ee688cb989a3d225b2fa6b77fd418242487faeaac633cc3cb85208b6b20425c1535ff95f6af452bcfc539c5ef38fad8",
     "name": "Admin User",
     "employeeId": null
   },
   {
     "id": 2,
     "email": "manager@hrms.local",
-    "password": "manager123",
+    "passwordHash": "9fe90747892b9f750fedeb0805b6ffab:45dd6155297aa4db24abe7601efa001d733498dfd612d102788b5b6cc92d696d8c015f0e1519dd7945b81663083b4df98940cb5b63385ad5aa8b21879aa01b62",
     "name": "GORE SIR",
     "employeeId": null
   },
   {
     "id": 3,
     "email": "employee@hrms.local",
-    "password": "employee123",
+    "passwordHash": "ac1bb2de0aedcfd8209f7ed18dcb7a87:abdd7cae6d93b7bea705ad07bc3bc934a861b5bc6f7c00383987be6d6988b3813b39c0841b3e5b192606130649006f6533aed12ba79966702dd82e880fbf15c7",
     "name": "Employee User",
     "employeeId": 1
   }

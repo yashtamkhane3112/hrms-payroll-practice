@@ -18,6 +18,7 @@ import { authMiddleware } from '../middleware/auth.js';
 import { requirePermission } from '../middleware/rbac.js';
 import { validate } from '../middleware/validation.js';
 import { artificialDelay, maybeChaos } from '../utils/delay.js';
+import { hashPassword } from '../utils/passwords.js';
 
 const router = Router();
 
@@ -58,7 +59,7 @@ async function buildUserView() {
     readData('user_roles')
   ]);
   const roleById = new Map(roles.map(r => [r.id, r]));
-  return users.map(({ password: _pw, ...user }) => ({
+  return users.map(({ password: _pw, passwordHash: _ph, ...user }) => ({
     ...user,
     roles: userRoles
       .filter(ur => ur.userId === user.id)
@@ -312,7 +313,7 @@ router.post('/users', validate(createUserSchema), requirePermission('user:manage
     });
   }
 
-  const user = { id: getNextId(users), email, password, name, employeeId };
+  const user = { id: getNextId(users), email, passwordHash: hashPassword(password), name, employeeId };
   await writeData('users', [...users, user]);
   if (requestedRoleIds.length > 0) {
     await writeData('user_roles', [

@@ -1,5 +1,6 @@
 import fs from 'fs/promises';
 import path from 'path';
+import { hashPassword } from './passwords.js';
 
 const DATA_DIR = path.resolve('data');
 
@@ -103,9 +104,9 @@ const SEED = {
     // employeeId links a login account to its employee record so
     // ":own" permissions (employee:view:own etc.) can resolve ownership.
     // Nullable: admin/manager accounts don't map to an employee record.
-    { id: 1, email: "admin@hrms.local", password: "admin123", name: "Admin User", employeeId: null },
-    { id: 2, email: "manager@hrms.local", password: "manager123", name: "GORE SIR", employeeId: null },
-    { id: 3, email: "employee@hrms.local", password: "employee123", name: "Employee User", employeeId: 1 }
+    { id: 1, email: "admin@hrms.local", passwordHash: hashPassword("admin123"), name: "Admin User", employeeId: null },
+    { id: 2, email: "manager@hrms.local", passwordHash: hashPassword("manager123"), name: "GORE SIR", employeeId: null },
+    { id: 3, email: "employee@hrms.local", passwordHash: hashPassword("employee123"), name: "Employee User", employeeId: 1 }
   ]
 };
 
