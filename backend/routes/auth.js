@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from '../utils/jwt.js';
 import { readData, writeData } from '../utils/dataStore.js';
 import { resolveUserAccess } from '../utils/rbacService.js';
+import { verifyPassword } from '../utils/passwords.js';
 import { validate } from '../middleware/validation.js';
 import { authMiddleware } from '../middleware/auth.js';
 
@@ -16,9 +17,14 @@ const loginSchema = z.object({
 router.post('/login', validate(loginSchema), async (req, res) => {
   const { email, password } = req.body;
   const users = await readData('users');
-  const user = users.find(u => u.email === email && u.password === password);
+  const user = users.find(u => u.email === email);
+  // Passwords are stored hashed (scrypt). The plain-text fallback only covers
+  // demo rows created before hashing existed.
+  const passwordOk = user
+    ? (user.passwordHash ? verifyPassword(password, user.passwordHash) : user.password === password)
+    : false;
 
-  if (!user) {
+  if (!passwordOk) {
     return res.status(401).json({
       success: false,
       error: { code: 'INVALID_CREDENTIALS', message: 'Invalid email or password' },

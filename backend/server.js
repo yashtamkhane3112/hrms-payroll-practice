@@ -33,6 +33,15 @@ app.use(cors({
 app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
 
+// Simple request logging: method, path, status and duration per request.
+app.use((req, res, next) => {
+  const start = Date.now();
+  res.on('finish', () => {
+    console.log(`${req.method} ${req.originalUrl} ${res.statusCode} ${Date.now() - start}ms`);
+  });
+  next();
+});
+
 // CONCEPT: Login brute-force protection
 // A sliding window per IP: 50 attempts / 15 minutes. Successful logins also
 // count in this simple setup; a production system would combine an IP limiter
