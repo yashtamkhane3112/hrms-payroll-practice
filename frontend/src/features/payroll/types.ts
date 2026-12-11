@@ -38,3 +38,24 @@ export interface PayslipResponse {
   success: true;
   data: Payslip;
 }
+
+export interface SalaryStructure {
+  id: number;
+  employeeId: number;
+  basic: number;
+  hra: number;
+  conveyance: number;
+  specialAllowance: number;
+}
+
+export interface SalaryStructureResponse {
+  success: true;
+  data: SalaryStructure;
+}
+
+export interface UpdateSalaryStructurePayload {
+  basic: number;
+  hra: number;
+  conveyance: number;
+  specialAllowance: number;
+}

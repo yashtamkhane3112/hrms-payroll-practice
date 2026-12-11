@@ -63,9 +63,9 @@ const FEATURES = [
 ];
 
 const PREVIEW_ROWS = [
-  { initials: 'AR', name: 'Asha Rao', detail: 'Frontend Dev · Engineering', amount: '₹70,100' },
-  { initials: 'RK', name: 'Ravi Kumar', detail: 'Sales Exec · Sales', amount: '₹44,650' },
-  { initials: 'ZK', name: 'Zoya Khan', detail: 'QA Engineer · Engineering', amount: '₹59,080' },
+  { initials: 'AR', name: 'Asha Rao', detail: 'Frontend Dev · Engineering', amount: '₹66,893' },
+  { initials: 'RK', name: 'Ravi Kumar', detail: 'Sales Exec · Sales', amount: '₹44,488' },
+  { initials: 'NS', name: 'Neha Shah', detail: 'Backend Dev · Engineering', amount: '₹72,590' },
 ];
 
 const DEMO_ACCOUNTS = [

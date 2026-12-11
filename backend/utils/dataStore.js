@@ -76,7 +76,7 @@ const SEED = {
       'department:create', 'department:delete', 'department:edit', 'department:view',
       'employee:create', 'employee:delete', 'employee:edit', 'employee:view', 'employee:view:own',
       'leave:apply', 'leave:approve', 'leave:reject', 'leave:view', 'leave:view:own',
-      'payroll:process', 'payroll:view',
+      'payroll:process', 'payroll:view', 'payroll:view:own',
       'profile:edit', 'report:export', 'settings:view', 'user:manage'
     ],
     grants: {
@@ -89,7 +89,7 @@ const SEED = {
       ],
       employee: [
         'employee:view:own', 'leave:view:own', 'leave:apply',
-        'attendance:view:own', 'profile:edit'
+        'attendance:view:own', 'profile:edit', 'payroll:view:own'
       ],
       manager: [
         'employee:view', 'employee:edit',

@@ -57,11 +57,11 @@
   },
   {
     "roleId": 1,
-    "permissionId": 24
+    "permissionId": 25
   },
   {
     "roleId": 1,
-    "permissionId": 23
+    "permissionId": 24
   },
   {
     "roleId": 1,
@@ -86,6 +86,10 @@
   {
     "roleId": 2,
     "permissionId": 3
+  },
+  {
+    "roleId": 2,
+    "permissionId": 22
   },
   {
     "roleId": 2,

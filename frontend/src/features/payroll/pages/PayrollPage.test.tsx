@@ -17,6 +17,20 @@ const payslip = {
   netPay: 70100,
 };
 
+const mocks = vi.hoisted(() => ({ permissions: ['payroll:view', 'payroll:process'] }));
+
+vi.mock('@features/auth/hooks/useAuth', async () => {
+  const React = await import('react');
+  return {
+    // Can reads AuthContext directly; a null context renders its fallback
+    // (Edit salary hidden), which is fine for these page tests.
+    AuthContext: React.createContext(null),
+    useAuth: () => ({
+      user: { id: 1, name: 'Admin User', email: 'admin@hrms.local', role: 'admin', permissions: mocks.permissions },
+    }),
+  };
+});
+
 vi.mock('../hooks/usePayroll', () => ({
   usePayrollSummary: () => ({
     data: { data: [payslip] },
@@ -28,6 +42,20 @@ vi.mock('../hooks/usePayroll', () => ({
   usePayslip: () => ({
     data: { data: payslip },
     isLoading: false,
+  }),
+  useMyPayslip: () => ({
+    data: { data: payslip },
+    isLoading: false,
+    error: null,
+    refetch: vi.fn(),
+  }),
+  useSalaryStructure: () => ({
+    data: { data: { id: 1, employeeId: 1, basic: 45000, hra: 18000, conveyance: 3000, specialAllowance: 10000 } },
+    isLoading: false,
+  }),
+  useUpdateSalaryStructure: () => ({
+    mutateAsync: vi.fn().mockResolvedValue(undefined),
+    isPending: false,
   }),
 }));
 
@@ -45,5 +73,15 @@ describe('PayrollPage', () => {
     expect(screen.getByText('Professional tax')).toBeInTheDocument();
     // "Net pay" is both the table column header and a modal row label.
     expect(screen.getAllByText('Net pay').length).toBeGreaterThan(0);
+  });
+
+  it('shows only the own payslip for a payroll:view:own user', () => {
+    mocks.permissions = ['payroll:view:own'];
+    render(<PayrollPage />);
+
+    expect(screen.getByText('Your payslip — 2026-11')).toBeInTheDocument();
+    expect(screen.getByText('₹70,100')).toBeInTheDocument();
+    // No all-employees summary actions in own mode.
+    expect(screen.queryByRole('button', { name: 'View payslip' })).toBeNull();
   });
 });

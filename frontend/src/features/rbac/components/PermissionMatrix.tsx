@@ -62,6 +62,7 @@ const ORDERED_PERMISSION_KEYS = [
   'leave:view:own',
   'payroll:process',
   'payroll:view',
+  'payroll:view:own',
   'profile:edit',
   'report:export',
   'settings:view',
