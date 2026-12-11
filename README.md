@@ -8,6 +8,16 @@ The home page at `/` is a simple landing page — login from there.
 The backend is a simple mock API using JSON files for data — this is a
 practice project, not production software.
 
+## Screenshots
+
+Landing page:
+
+![Landing page](docs/landing.jpg)
+
+Payroll page (November 2026 demo data):
+
+![Payroll page](docs/payroll.jpg)
+
 ## Run it
 
 Backend first:
