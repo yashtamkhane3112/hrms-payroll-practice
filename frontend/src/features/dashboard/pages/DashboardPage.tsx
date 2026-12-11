@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useDashboardStats, type DashboardStats } from '../hooks/useDashboard';
 import { Card } from '@shared/components/Card';
 import { LoadingSpinner } from '@shared/components/LoadingSpinner';
@@ -20,10 +21,58 @@ import { getApiErrorMessage } from '@shared/utils/apiError';
 // requirePermission (not requireScopedPermission).
 
 interface StatCardProps {
-  icon: string;
+  icon: ReactNode;
   value: number | string;
   label: string;
 }
+
+function StatSvg({ children }: { children: ReactNode }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {children}
+    </svg>
+  );
+}
+
+const UsersStatIcon = () => (
+  <StatSvg>
+    <circle cx="9" cy="8" r="3.5" />
+    <path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5" />
+    <path d="M16 5.5a3.5 3.5 0 0 1 0 6.5" />
+    <path d="M17.5 15.3c2 .5 3.5 2 3.5 4.7" />
+  </StatSvg>
+);
+
+const ActiveStatIcon = () => (
+  <StatSvg>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M8.5 12.5l2.5 2.5 4.5-5" />
+  </StatSvg>
+);
+
+const LeaveStatIcon = () => (
+  <StatSvg>
+    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z" />
+    <path d="M14 3v5h5" />
+    <path d="M9 13h6M9 17h6" />
+  </StatSvg>
+);
+
+const BuildingStatIcon = () => (
+  <StatSvg>
+    <path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16" />
+    <path d="M15 9h4a2 2 0 0 1 2 2v10" />
+    <path d="M3 21h18" />
+    <path d="M9 7h2M9 11h2M9 15h2" />
+  </StatSvg>
+);
+
+const ClockStatIcon = () => (
+  <StatSvg>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </StatSvg>
+);
 
 function StatCard({ icon, value, label }: StatCardProps) {
   return (
@@ -80,11 +129,11 @@ export function DashboardPage() {
       </header>
 
       <div className="stats-grid">
-        <StatCard icon="👥" value={stats?.totalEmployees ?? 0} label="Total Employees" />
-        <StatCard icon="✅" value={stats?.activeEmployees ?? 0} label="Active" />
-        <StatCard icon="📝" value={stats?.onLeave ?? 0} label="On Leave" />
-        <StatCard icon="🏢" value={stats?.departments ?? 0} label="Departments" />
-        <StatCard icon="🕒" value={stats?.presentToday ?? 0} label="Present Today" />
+        <StatCard icon={<UsersStatIcon />} value={stats?.totalEmployees ?? 0} label="Total Employees" />
+        <StatCard icon={<ActiveStatIcon />} value={stats?.activeEmployees ?? 0} label="Active" />
+        <StatCard icon={<LeaveStatIcon />} value={stats?.onLeave ?? 0} label="On Leave" />
+        <StatCard icon={<BuildingStatIcon />} value={stats?.departments ?? 0} label="Departments" />
+        <StatCard icon={<ClockStatIcon />} value={stats?.presentToday ?? 0} label="Present Today" />
       </div>
 
       <Card className="recent-section">

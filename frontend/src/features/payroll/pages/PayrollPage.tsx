@@ -185,7 +185,7 @@ export function PayrollPage() {
         </div>
       ) : (
         <div className="table-container">
-          <table className="employee-table" aria-label="Monthly payroll summary">
+          <table className="employee-table payroll-table" aria-label="Monthly payroll summary">
             <thead>
               <tr>
                 <th scope="col">Employee</th>
@@ -197,7 +197,7 @@ export function PayrollPage() {
                 <th scope="col">PT</th>
                 <th scope="col">TDS</th>
                 <th scope="col">Net pay</th>
-                <th scope="col"><span className="sr-only">Actions</span></th>
+                <th scope="col" className="payroll-actions-col"><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
             <tbody>
@@ -215,7 +215,7 @@ export function PayrollPage() {
                   <td>{inr(row.deductions.pt)}</td>
                   <td>{inr(row.deductions.tds)}</td>
                   <td><strong>{inr(row.netPay)}</strong></td>
-                  <td>
+                  <td className="payroll-actions-col">
                     <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
                       <Button size="sm" variant="secondary" onClick={() => setSelectedEmployeeId(row.employeeId)}>
                         View payslip
